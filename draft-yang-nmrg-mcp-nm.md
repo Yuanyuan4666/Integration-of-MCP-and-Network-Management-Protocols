@@ -45,6 +45,11 @@ author:
   organization: Nokia
   country: India
   email: shailesh.prabhu@nokia.com
+ -
+  fullname: Xiaoqiu Zhang
+  organization: China Mobile
+  country: China
+  email: zhangxiaoqiu@chinamobile.com
 
 contributor:
  -
