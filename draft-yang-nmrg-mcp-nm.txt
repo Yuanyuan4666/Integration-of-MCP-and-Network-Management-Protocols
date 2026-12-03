@@ -5,7 +5,7 @@
 Network Management Working Group                                 Y. Yang
 Internet-Draft                                                     Q. Wu
 Intended status: Informational                                    Huawei
-Expires: 6 May 2027                                             D. Lopez
+Expires: 6 June 2027                                            D. Lopez
                                                               Telefonica
                                                             N. R. Moreno
                                                         Deutsche Telekom
@@ -13,7 +13,9 @@ Expires: 6 May 2027                                             D. Lopez
                                                          Orange Research
                                                                S. Prabhu
                                                                    Nokia
-                                                         2 November 2026
+                                                                X. Zhang
+                                                            China Mobile
+                                                         3 December 2026
 
 
             Applicability of MCP for the Network Management
@@ -46,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -1200,3 +1202,9 @@ Authors' Addresses
    Nokia
    India
    Email: shailesh.prabhu@nokia.com
+
+
+   Xiaoqiu Zhang
+   China Mobile
+   China
+   Email: zhangxiaoqiu@chinamobile.com
