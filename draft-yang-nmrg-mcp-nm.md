@@ -1,5 +1,5 @@
 ---
-title: "Applicability of MCP for the Network Management"
+title: "MCP/A2A for AIOps: Applicability of MCP for the Network Management"
 category: info
 
 docname: draft-yang-nmrg-mcp-nm-latest
@@ -20,6 +20,11 @@ author:
     organization: Huawei
     country: China
     email: yangyuanyuan55@huawei.com
+  -
+  fullname: Xiaoqiu Zhang
+  organization: China Mobile
+  country: China
+  email: zhangxiaoqiu@chinamobile.com
  -
    fullname: Qin Wu
    organization: Huawei
@@ -45,11 +50,7 @@ author:
   organization: Nokia
   country: India
   email: shailesh.prabhu@nokia.com
- -
-  fullname: Xiaoqiu Zhang
-  organization: China Mobile
-  country: China
-  email: zhangxiaoqiu@chinamobile.com
+
 
 contributor:
  -
