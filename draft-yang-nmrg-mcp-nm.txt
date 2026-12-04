@@ -3,9 +3,12 @@
 
 
 Network Management Working Group                                 Y. Yang
-Internet-Draft                                                     Q. Wu
-Intended status: Informational                                    Huawei
-Expires: 6 June 2027                                            D. Lopez
+Internet-Draft                                                    Huawei
+Intended status: Informational                                  X. Zhang
+Expires: 7 June 2027                                        China Mobile
+                                                                   Q. Wu
+                                                                  Huawei
+                                                                D. Lopez
                                                               Telefonica
                                                             N. R. Moreno
                                                         Deutsche Telekom
@@ -13,12 +16,10 @@ Expires: 6 June 2027                                            D. Lopez
                                                          Orange Research
                                                                S. Prabhu
                                                                    Nokia
-                                                                X. Zhang
-                                                            China Mobile
-                                                         3 December 2026
+                                                         4 December 2026
 
 
-            Applicability of MCP for the Network Management
+     MCP for AIOps: Applicability of MCP for the Network Management
                      draft-yang-nmrg-mcp-nm-latest
 
 Abstract
@@ -48,7 +49,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 7 June 2027.
 
 Copyright Notice
 
@@ -1174,6 +1175,12 @@ Authors' Addresses
    Email: yangyuanyuan55@huawei.com
 
 
+   Xiaoqiu Zhang
+   China Mobile
+   China
+   Email: zhangxiaoqiu@chinamobile.com
+
+
    Qin Wu
    Huawei
    China
@@ -1202,9 +1209,3 @@ Authors' Addresses
    Nokia
    India
    Email: shailesh.prabhu@nokia.com
-
-
-   Xiaoqiu Zhang
-   China Mobile
-   China
-   Email: zhangxiaoqiu@chinamobile.com
