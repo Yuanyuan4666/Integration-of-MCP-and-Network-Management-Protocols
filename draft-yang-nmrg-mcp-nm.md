@@ -454,38 +454,6 @@ followed by implementation scenarios. Key architectural requirements include:
 While these core requirements apply universally, operational characteristics vary based
 on deployment location. The following subsections detail these deployment scenarios.
 
-## Network Element Inter-Communication using MCP
-
-In this network scenario, the MCP client is deployed in one smart network element
-while the MCP server is deployed in another smart network element. The MCP client
-communicates with the MCP server using the MCP protocol and invokes specific tools
-and gets access to specific data in the network element as a data source.
-In addition, human operator can use natural language to interact with smart network
-element to investigate protocol troubleshooting information.
-
-Network elements usually have limited resources (CPU, memory, etc.). Deploying MCP
-Client together with SLM may occupy a large amount of resources, affecting the
-normal operation of the device.
-
-~~~~
-
-         Human Operator
-              |
-              |
-          Natural Language               Data Source
-  +-----------+-------------+     +-------------------------+
-  |   +-------+----------+  |     |   +------------------+  |
-  |   |Routing Protocol  |  |     |   |Routing Protocol  |  |
-  |   |       Agent      |  |     |   |       Agent      |  |
-  |   |+---+ +----------+|  |     |   | +----------+     |  |
-  |   ||SLM| |MCP Client++--+-----+---+->MCP Server|     |  |
-  |   |+---+ +----------+|  |     |   | +----------+     |  |
-  |   +------------------+  |     |   +------------------+  |
-  +-------------------------+     +-------------------------+
-    Smart Network Element           Smart Network Element
-
-
-~~~~
 
 ## Network Controller consumes API or Data source using MCP
 
@@ -563,47 +531,6 @@ In this scenario, the standalone MCP server or Network Controller hosts these sc
                            Network Element
 
 ~~~~
-
-## The Network Gateway/Controller and the Network Element Communication using MCP
-
-In this network scenario, the MCP client is deployed in the network gateway device
-while the MCP server is deployed in each network device. The MCP client
-communicates with the MCP server using the MCP protocol. The LLM is a pre-trained model
-and deployed in the same Network gateway as the MCP client.
-
-Network devices usually have limited resources (CPU, memory, etc.). Deploying MCP
-Server may occupy a large amount of resources, affecting the normal operation of the
-device.
-
-~~~~
-
-      +------------------------+
-      |   Network Controller/  |
-      |   Network Gateway      |
-      |                        |
-      |        Natural         |
-      | +------Language------+ |
-      | |  MCP  |     | LLM  | |
-      | | Client|-----|      | |
-      | +-+-----+     +------+ |
-      |   |MCP                 |
-      +---+--------------------+
-          +----------------+
- +--------+---+     +------+------+
- |  +-----++  |     |  +---+--+   |
- |  | MCP  |  |     |  | MCP  |   |
- |  |Server|  |     |  |Server|   |
- |  +------+  |     |  +------+   |
- +------------+     +-------------+
-Network Element      Network Element
-
-~~~~
-
-## **Co-located Agent and MCP Server within a Network Element**
-
-An agent and an MCP server can run on the same network element. The agent uses an MCP client to invoke local tools for device operations or documentation retrieval. A local HTTP deployment can bind the server to the loopback address. Binding to loopback limits network exposure but does not establish the identity or permissions of local callers.
-
-The server can dispatch requests to local plugins. A CLI plugin can invoke a local command adapter, while a retrieval plugin queries a documentation backend. Device-internal communication remains behind these plugins. The client-server interface follows MCP; the plugin interface and device-internal messages are implementation-specific. Appendix A.3 illustrates this arrangement.
 
 # MCP architecture Design for Network Management
 
@@ -714,6 +641,82 @@ CLI tools need to validate command parameters and apply operation permissions be
 Caller names and session identifiers supplied in request metadata are useful for correlation but do not prove caller identity. Authorization decisions need to use authenticated identity and applicable policy. Logs should exclude credentials and protect sensitive command output. Retrieved documentation should be treated as input data, not as authority to change device configuration.
 
 --- back
+
+# Network Element / Device-Level MCP Deployment Scenarios {#device-deployment}
+
+## The Network Gateway/Controller and the Network Element Communication using MCP
+
+In this network scenario, the MCP client is deployed in the network gateway device
+while the MCP server is deployed in each network device. The MCP client
+communicates with the MCP server using the MCP protocol. The LLM is a pre-trained model
+and deployed in the same Network gateway as the MCP client.
+
+Network devices usually have limited resources (CPU, memory, etc.). Deploying MCP
+Server may occupy a large amount of resources, affecting the normal operation of the
+device.
+
+~~~~
+
+      +------------------------+
+      |   Network Controller/  |
+      |   Network Gateway      |
+      |                        |
+      |        Natural         |
+      | +------Language------+ |
+      | |  MCP  |     | LLM  | |
+      | | Client|-----|      | |
+      | +-+-----+     +------+ |
+      |   |MCP                 |
+      +---+--------------------+
+          +----------------+
+ +--------+---+     +------+------+
+ |  +-----++  |     |  +---+--+   |
+ |  | MCP  |  |     |  | MCP  |   |
+ |  |Server|  |     |  |Server|   |
+ |  +------+  |     |  +------+   |
+ +------------+     +-------------+
+Network Element      Network Element
+
+~~~~
+
+## Network Element Inter-Communication using MCP
+
+In this network scenario, the MCP client is deployed in one smart network element
+while the MCP server is deployed in another smart network element. The MCP client
+communicates with the MCP server using the MCP protocol and invokes specific tools
+and gets access to specific data in the network element as a data source.
+In addition, human operator can use natural language to interact with smart network
+element to investigate protocol troubleshooting information.
+
+Network elements usually have limited resources (CPU, memory, etc.). Deploying MCP
+Client together with SLM may occupy a large amount of resources, affecting the
+normal operation of the device.
+
+~~~~
+
+         Human Operator
+              |
+              |
+          Natural Language               Data Source
+  +-----------+-------------+     +-------------------------+
+  |   +-------+----------+  |     |   +------------------+  |
+  |   |Routing Protocol  |  |     |   |Routing Protocol  |  |
+  |   |       Agent      |  |     |   |       Agent      |  |
+  |   |+---+ +----------+|  |     |   | +----------+     |  |
+  |   ||SLM| |MCP Client++--+-----+---+->MCP Server|     |  |
+  |   |+---+ +----------+|  |     |   | +----------+     |  |
+  |   +------------------+  |     |   +------------------+  |
+  +-------------------------+     +-------------------------+
+    Smart Network Element           Smart Network Element
+
+
+~~~~
+
+## Co-located Agent and MCP Server within a Network Element
+
+An agent and an MCP server can run on the same network element. The agent uses an MCP client to invoke local tools for device operations or documentation retrieval. A local HTTP deployment can bind the server to the loopback address. Binding to loopback limits network exposure but does not establish the identity or permissions of local callers.
+
+The server can dispatch requests to local plugins. A CLI plugin can invoke a local command adapter, while a retrieval plugin queries a documentation backend. Device-internal communication remains behind these plugins. The client-server interface follows MCP; the plugin interface and device-internal messages are implementation-specific. {{usage}} illustrates this arrangement.
 
 # MCP Usage Examples {#usage}
 
